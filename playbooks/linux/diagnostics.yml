@@ -1,0 +1,19 @@
+- name: Local network diagnostics
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+  - name: Run read-only diagnostics
+    ansible.builtin.command:
+      argv: '{{ item }}'
+    loop:
+    - - ip
+      - address
+    - - ip
+      - route
+    - - ss
+      - -lnt
+    - - getent
+      - hosts
+      - localhost
+    changed_when: false

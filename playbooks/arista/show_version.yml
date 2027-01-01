@@ -1,0 +1,33 @@
+- name: 'arista: show version'
+  hosts: arista
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Prepare private evidence directory
+    ansible.builtin.file:
+      path: '{{ playbook_dir }}/../../artifacts'
+      state: directory
+      mode: '0700'
+    delegate_to: localhost
+    when: save_evidence | default(false) | bool
+  - name: Collect operational output
+    arista.eos.eos_command:
+      commands:
+      - show version
+    register: result
+    changed_when: false
+    no_log: true
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}
+  - name: Save private operational evidence when requested
+    ansible.builtin.copy:
+      content: '{{ result.stdout | to_nice_json }}'
+      dest: '{{ playbook_dir }}/../../artifacts/{{ inventory_hostname }}-{{ evidence_name
+        }}.json'
+      mode: '0600'
+    delegate_to: localhost
+    no_log: true
+    when: save_evidence | default(false) | bool
+    vars:
+      evidence_name: show_version

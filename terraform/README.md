@@ -1,0 +1,2 @@
+# AWS isolated lab
+Two VPCs, two private subnets per VPC, explicit route tables, no public IPs, no NAT or internet gateway. Optional TGW is deliberately unattached. No traffic is routed between VPCs by default. Run `terraform init`, `terraform validate`, `terraform plan` from this directory. Apply only in an authorized sandbox after reviewing cost and plan; destroy after use. TGW can incur charges. No VPN or Direct Connect circuit is provisioned. Remote state, encryption and IAM are deployment-specific requirements.

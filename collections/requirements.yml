@@ -1,0 +1,10 @@
+collections:
+- name: ansible.netcommon
+- name: cisco.ios
+- name: cisco.nxos
+- name: arubanetworks.aoscx
+- name: community.network
+- name: junipernetworks.junos
+- name: arista.eos
+- name: fortinet.fortios
+- name: paloaltonetworks.panos

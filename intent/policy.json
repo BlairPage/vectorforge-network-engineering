@@ -1,0 +1,86 @@
+{
+  "segments": [
+    {
+      "name": "guest",
+      "vlan": 310,
+      "cidr": "10.60.10.0/24"
+    },
+    {
+      "name": "pos",
+      "vlan": 320,
+      "cidr": "10.60.20.0/24"
+    },
+    {
+      "name": "gaming",
+      "vlan": 330,
+      "cidr": "10.60.30.0/24"
+    },
+    {
+      "name": "surveillance",
+      "vlan": 340,
+      "cidr": "10.60.40.0/24"
+    },
+    {
+      "name": "voice",
+      "vlan": 350,
+      "cidr": "10.60.50.0/24"
+    },
+    {
+      "name": "management",
+      "vlan": 360,
+      "cidr": "10.60.60.0/24"
+    },
+    {
+      "name": "services",
+      "vlan": 370,
+      "cidr": "10.60.70.0/24"
+    },
+    {
+      "name": "events",
+      "vlan": 380,
+      "cidr": "10.60.80.0/24"
+    }
+  ],
+  "allowed_flows": [
+    {
+      "source": "pos",
+      "destination": "services",
+      "protocol": "udp",
+      "port": 53
+    },
+    {
+      "source": "gaming",
+      "destination": "services",
+      "protocol": "udp",
+      "port": 53
+    },
+    {
+      "source": "surveillance",
+      "destination": "services",
+      "protocol": "udp",
+      "port": 53
+    },
+    {
+      "source": "voice",
+      "destination": "services",
+      "protocol": "udp",
+      "port": 53
+    },
+    {
+      "source": "management",
+      "destination": "services",
+      "protocol": "udp",
+      "port": 53
+    },
+    {
+      "source": "pos",
+      "destination": "services",
+      "protocol": "tcp",
+      "port": 443
+    }
+  ],
+  "cloud_cidrs": [
+    "10.80.0.0/16",
+    "10.81.0.0/16"
+  ]
+}

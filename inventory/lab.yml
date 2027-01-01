@@ -1,0 +1,44 @@
+all:
+  children:
+    cisco_ios:
+      hosts:
+        cisco_ios-lab:
+          ansible_host: 192.0.2.1
+      vars:
+        ansible_network_os: cisco.ios.ios
+        ansible_connection: ansible.netcommon.network_cli
+    cisco_nxos:
+      hosts:
+        cisco_nxos-lab:
+          ansible_host: 192.0.2.2
+      vars:
+        ansible_network_os: cisco.nxos.nxos
+        ansible_connection: ansible.netcommon.network_cli
+    aruba_cx:
+      hosts:
+        aruba_cx-lab:
+          ansible_host: 192.0.2.3
+      vars:
+        ansible_network_os: arubanetworks.aoscx.aoscx
+        ansible_connection: ansible.netcommon.network_cli
+    ruckus_icx:
+      hosts:
+        ruckus_icx-lab:
+          ansible_host: 192.0.2.4
+      vars:
+        ansible_network_os: community.network.icx
+        ansible_connection: ansible.netcommon.network_cli
+    juniper:
+      hosts:
+        juniper-lab:
+          ansible_host: 192.0.2.5
+      vars:
+        ansible_network_os: junipernetworks.junos.junos
+        ansible_connection: ansible.netcommon.network_cli
+    arista:
+      hosts:
+        arista-lab:
+          ansible_host: 192.0.2.6
+      vars:
+        ansible_network_os: arista.eos.eos
+        ansible_connection: ansible.netcommon.network_cli

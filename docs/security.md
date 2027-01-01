@@ -1,0 +1,2 @@
+# Security and evidence handling
+Use SSH host key verification, dedicated least-privilege accounts and an approved secret store or Ansible Vault. Never commit credentials, configuration dumps, AWS state or customer data. Evidence is opt-in, local and private; inspect and redact before sharing. Use separate read-only and change credentials. The policy checker is a model-level assertion, not a live reachability test. Review dependencies and pin tested collection versions for deployment. Report vulnerabilities privately to the repository maintainer.

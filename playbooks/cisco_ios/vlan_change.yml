@@ -1,0 +1,28 @@
+- name: Controlled lab VLAN change
+  hosts: cisco_ios
+  gather_facts: false
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+  - name: Require explicit change approval
+    ansible.builtin.assert:
+      that:
+      - change_approved | default(false) | bool
+      - change_ticket | default('') | length > 0
+      - lab_only | default(false) | bool
+  - name: Merge lab VLAN
+    cisco.ios.ios_vlans:
+      config:
+      - vlan_id: 310
+        name: LAB_GUEST
+      state: merged
+  - name: Verify VLAN
+    cisco.ios.ios_command:
+      commands:
+      - show vlan
+    register: verify
+    changed_when: false
+  - name: Confirm VLAN name
+    ansible.builtin.assert:
+      that:
+      - '''LAB_GUEST'' in verify.stdout[0]'
